@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | CampusConnect</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        nav {
+            background: #172554;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span { color: #60a5fa; }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        nav a:hover { background: #2563eb; }
+
+        .logout { background: #dc2626; }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            min-width: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#2563eb,#7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            font-weight: bold;
+        }
+
+        .profile-info h1 {
+            margin: 0 0 8px;
+        }
+
+        .profile-info p {
+            color: #64748b;
+        }
+
+        .details {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 15px;
+        }
+
+        .detail {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .detail small {
+            color: #64748b;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .detail strong {
+            font-size: 16px;
+        }
+
+        .skills {
+            background: white;
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+        }
+
+        .skill {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        @media(max-width:650px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Campus<span>Connect</span></div>
+
+    <div>
+        <a href="{{ url_for('dashboard') }}">🏠 Home</a>
+        <a href="{{ url_for('attendance') }}">📊 Attendance</a>
+        <a href="{{ url_for('timetable') }}">📅 Timetable</a>
+        <a href="{{ url_for('resources') }}">📚 Resources</a>
+        <a href="{{ url_for('planner') }}">📝 Planner</a>
+        <a href="{{ url_for('tools') }}">🧮 Tools</a>
+        <a href="{{ url_for('placements') }}">💼 Placement</a>
+        <a href="{{ url_for('profile') }}">👤 Profile</a>
+        <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="profile-card">
+
+        <div class="avatar">
+            {{ user["name"][0]|upper }}
+        </div>
+
+        <div class="profile-info">
+
+            <h1>{{ user["name"] }}</h1>
+
+            <p>🎓 Student at CampusConnect</p>
+
+            <div class="details">
+
+                <div class="detail">
+                    <small>📧 Email</small>
+                    <strong>{{ user["email"] }}</strong>
+                </div>
+
+                <div class="detail">
+                    <small>💻 Branch</small>
+                    <strong>{{ user["branch"] }}</strong>
+                </div>
+
+                <div class="detail">
+                    <small>📚 Semester</small>
+                    <strong>{{ user["semester"] }}</strong>
+                </div>
+
+                <div class="detail">
+                    <small>🎯 Account</small>
+                    <strong>Active Student</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="skills">
+
+        <h2>🛠️ Recommended Skills</h2>
+
+        <span class="skill">C Programming</span>
+        <span class="skill">Data Structures</span>
+        <span class="skill">Python</span>
+        <span class="skill">Web Development</span>
+        <span class="skill">SQL</span>
+        <span class="skill">Git & GitHub</span>
+        <span class="skill">Problem Solving</span>
+
+    </div>
+
+</div>
+
+</body>
+</html>

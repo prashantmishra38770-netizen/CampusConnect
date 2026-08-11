@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Tools | CampusConnect</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        nav {
+            background: #172554;
+            color: white;
+            padding: 16px 5%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background: #2563eb;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            margin: 8px 0;
+            font-family: Arial;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: #eff6ff;
+            border-radius: 10px;
+            color: #1e40af;
+            font-weight: bold;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 55px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 25px 0;
+        }
+
+        .timer-buttons {
+            text-align: center;
+        }
+
+        .reset {
+            background: #64748b;
+        }
+
+        .ai-answer {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border-left: 4px solid #7c3aed;
+
+            white-space: pre-wrap;
+            line-height: 1.6;
+
+            min-height: 50px;
+        }
+
+        .ai-title {
+            color: #7c3aed;
+        }
+
+        .tip {
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 800px) {
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <div class="logo">
+        Campus<span>Connect</span>
+    </div>
+
+
+    <div>
+
+        <a href="{{ url_for('dashboard') }}">🏠 Home</a>
+
+        <a href="{{ url_for('attendance') }}">
+            📊 Attendance
+        </a>
+
+        <a href="{{ url_for('timetable') }}">
+            📅 Timetable
+        </a>
+
+        <a href="{{ url_for('resources') }}">
+            📚 Resources
+        </a>
+
+        <a href="{{ url_for('planner') }}">
+            📝 Planner
+        </a>
+
+        <a href="{{ url_for('tools') }}">
+            🧮 Tools
+        </a>
+
+        <a href="{{ url_for('placements') }}">
+            💼 Placement
+        </a>
+
+        <a href="{{ url_for('profile') }}">
+            👤 Profile
+        </a>
+
+        <a class="logout"
+           href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>🛠 Student Tools</h1>
+
+    <p>
+        Useful tools for your academic and study routine.
+    </p>
+
+
+    <div class="tools-grid">
+
+
+        <!-- SGPA CALCULATOR -->
+
+        <div class="card">
+
+            <h2>🧮 SGPA Calculator</h2>
+
+            <p>
+                Enter your SGPA to get an estimated percentage.
+            </p>
+
+            <input
+                type="number"
+                id="sgpa"
+                step="0.01"
+                min="0"
+                max="10"
+                placeholder="Enter SGPA e.g. 8.2"
+            >
+
+            <button onclick="calculateSGPA()">
+                Calculate
+            </button>
+
+            <div
+                id="sgpaResult"
+                class="result"
+                style="display:none">
+            </div>
+
+        </div>
+
+
+        <!-- POMODORO -->
+
+        <div class="card">
+
+            <h2>⏱️ Pomodoro Timer</h2>
+
+            <p>
+                Focus for 25 minutes, then take a short break.
+            </p>
+
+            <div
+                id="timer"
+                class="timer">
+                25:00
+            </div>
+
+            <div class="timer-buttons">
+
+                <button onclick="startTimer()">
+                    ▶ Start
+                </button>
+
+                <button
+                    class="reset"
+                    onclick="resetTimer()">
+                    ↻ Reset
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- AI ASSISTANT -->
+
+        <div class="card"
+             style="grid-column: 1 / -1;">
+
+            <h2 class="ai-title">
+                🤖 AI Study Assistant
+            </h2>
+
+            <p>
+                Ask questions about DSA, COA, DBMS, programming,
+                mathematics or any academic topic.
+            </p>
+
+            <textarea
+                id="question"
+                placeholder="Example: Explain Big-O notation in simple language..."
+            ></textarea>
+
+            <button onclick="askAI()">
+                🤖 Ask AI
+            </button>
+
+            <div
+                id="aiAnswer"
+                class="ai-answer">
+                AI response will appear here.
+            </div>
+
+            <div class="tip">
+
+                <strong>💡 Tip:</strong>
+
+                Ask specific questions for better explanations.
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* ---------------- SGPA ---------------- */
+
+function calculateSGPA() {
+
+    const sgpa =
+        parseFloat(
+            document.getElementById("sgpa").value
+        );
+
+    const result =
+        document.getElementById("sgpaResult");
+
+
+    if (
+        isNaN(sgpa) ||
+        sgpa < 0 ||
+        sgpa > 10
+    ) {
+
+        result.style.display = "block";
+
+        result.innerText =
+            "Please enter SGPA between 0 and 10.";
+
+        return;
+    }
+
+
+    const percentage =
+        sgpa * 10;
+
+
+    result.style.display = "block";
+
+    result.innerText =
+        "Estimated Percentage: "
+        + percentage.toFixed(1)
+        + "%";
+
+}
+
+
+/* ---------------- POMODORO ---------------- */
+
+let timeLeft = 25 * 60;
+
+let timerInterval = null;
+
+
+function updateTimer() {
+
+    const minutes =
+        Math.floor(timeLeft / 60);
+
+    const seconds =
+        timeLeft % 60;
+
+
+    document.getElementById("timer")
+        .innerText =
+        String(minutes).padStart(2, "0")
+        + ":"
+        + String(seconds).padStart(2, "0");
+
+}
+
+
+function startTimer() {
+
+    if (timerInterval !== null) {
+        return;
+    }
+
+
+    timerInterval =
+        setInterval(function () {
+
+            if (timeLeft > 0) {
+
+                timeLeft--;
+
+                updateTimer();
+
+            }
+
+            else {
+
+                clearInterval(timerInterval);
+
+                timerInterval = null;
+
+                alert(
+                    "🎉 Focus session completed!"
+                );
+
+            }
+
+        }, 1000);
+
+}
+
+
+function resetTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    timeLeft = 25 * 60;
+
+    updateTimer();
+
+}
+
+
+updateTimer();
+
+
+/* ---------------- AI ---------------- */
+
+async function askAI() {
+
+    const question =
+        document
+        .getElementById("question")
+        .value
+        .trim();
+
+
+    const answer =
+        document.getElementById("aiAnswer");
+
+
+    if (!question) {
+
+        answer.innerText =
+            "Please enter a question first.";
+
+        return;
+    }
+
+
+    answer.innerText =
+        "🤔 AI is thinking...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "{{ url_for('ai') }}",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            prompt: question
+                        })
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        answer.innerText =
+            data.answer;
+
+
+    }
+
+    catch (error) {
+
+        answer.innerText =
+            "Unable to connect to AI. "
+            + "Check your server and internet connection.";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Planner | CampusConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        nav {
+            background: #172554;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background: #2563eb;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+            margin-bottom: 22px;
+        }
+
+        .form {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e7eb;
+            gap: 15px;
+        }
+
+        .task:last-child {
+            border-bottom: none;
+        }
+
+        .task-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .status {
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #fef3c7;
+            color: #92400e;
+            border: 0;
+        }
+
+        .completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .empty {
+            text-align: center;
+            color: #6b7280;
+            padding: 25px;
+        }
+
+        .tip {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        @media(max-width:600px) {
+            .form {
+                flex-direction: column;
+            }
+
+            .task {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        Campus<span>Connect</span>
+    </div>
+
+    <div>
+
+        <a href="{{ url_for('dashboard') }}">🏠 Home</a>
+
+        <a href="{{ url_for('attendance') }}">📊 Attendance</a>
+
+        <a href="{{ url_for('timetable') }}">📅 Timetable</a>
+
+        <a href="{{ url_for('resources') }}">📚 Resources</a>
+
+        <a href="{{ url_for('planner') }}">📝 Planner</a>
+
+        <a href="{{ url_for('tools') }}">🧮 Tools</a>
+
+        <a href="{{ url_for('placements') }}">💼 Placement</a>
+
+        <a href="{{ url_for('profile') }}">👤 Profile</a>
+
+        <a class="logout"
+           href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>📝 Study Planner</h1>
+
+    <p>
+        Create daily study goals and track your progress.
+    </p>
+
+
+    <!-- ADD TASK -->
+
+    <div class="card">
+
+        <h2>🎯 Add Study Goal</h2>
+
+        <form method="POST">
+
+            <div class="form">
+
+                <input
+                    type="text"
+                    name="task"
+                    placeholder="Example: Complete DSA Unit 1"
+                    required
+                >
+
+                <button type="submit">
+                    Add Goal
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- TASK LIST -->
+
+    <div class="card">
+
+        <h2>📋 My Study Goals</h2>
+
+        {% if tasks %}
+
+            {% for task in tasks %}
+
+            <div class="task">
+
+                <div>
+
+                    <div class="task-name">
+
+                        {% if task["status"] == "Completed" %}
+                            <span style="text-decoration:line-through;color:#6b7280;">
+                                {{ task["task"] }}
+                            </span>
+                        {% else %}
+                            {{ task["task"] }}
+                        {% endif %}
+
+                    </div>
+
+                    <small>
+                        Study goal
+                    </small>
+
+                </div>
+
+
+                <form
+                    method="POST"
+                    action="/planner/{{ task['id'] }}/toggle"
+                >
+
+                    <button
+                        type="submit"
+                        class="status
+                        {% if task['status'] == 'Completed' %}
+                        completed
+                        {% endif %}"
+                    >
+
+                        {% if task["status"] == "Completed" %}
+                            ✅ Completed
+                        {% else %}
+                            ⏳ Pending
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+
+                <h3>📚 No study goals yet</h3>
+
+                <p>
+                    Add your first study goal above.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- STUDY TIPS -->
+
+    <div class="card">
+
+        <h2>💡 Study Strategy</h2>
+
+        <div class="tip">
+
+            <strong>Pomodoro Technique</strong>
+
+            <p>
+                Study for 25 minutes, take a 5-minute break,
+                and repeat the cycle.
+            </p>
+
+        </div>
+
+        <br>
+
+        <div class="tip">
+
+            <strong>Daily Target</strong>
+
+            <p>
+                Set 3–5 realistic study goals instead of
+                trying to complete everything at once.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

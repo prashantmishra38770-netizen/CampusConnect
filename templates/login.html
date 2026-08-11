@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusConnect — Login</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="auth">
+<div class="auth-card">
+<div class="brand big">Campus<span>Connect</span></div>
+<p class="muted">Your smart student companion.</p>
+<div class="tabs"><button onclick="showTab('login')">Login</button><button onclick="showTab('register')">Register</button></div>
+<form id="login" method="post" action="/login">
+<input name="email" type="email" placeholder="College email" required>
+<input name="password" type="password" placeholder="Password" required>
+<button class="primary">Login to Dashboard</button></form>
+<form id="register" method="post" action="/register" style="display:none">
+<input name="name" placeholder="Full name" required>
+<input name="email" type="email" placeholder="Email" required>
+<input name="password" type="password" placeholder="Create password" required>
+<button class="primary">Create Student Account</button></form>
+</div>
+<script>
+function showTab(id){document.getElementById('login').style.display=id==='login'?'block':'none';document.getElementById('register').style.display=id==='register'?'block':'none'}
+</script>
+</body></html>

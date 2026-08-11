@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Hub | CampusConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        nav {
+            background: #172554;
+            color: white;
+            padding: 16px 5%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background: #2563eb;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .hero {
+            background: linear-gradient(
+                135deg,
+                #1e3a8a,
+                #2563eb
+            );
+
+            color: white;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            margin-top: 0;
+            font-size: 36px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+
+            padding: 24px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.07);
+
+            transition: .2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+
+            background: #dbeafe;
+
+            color: #1d4ed8;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            margin-bottom: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 9px 0;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .roadmap {
+            margin-top: 25px;
+        }
+
+        .step {
+            display: flex;
+            gap: 15px;
+
+            padding: 15px 0;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+        .number {
+            width: 35px;
+            height: 35px;
+
+            min-width: 35px;
+
+            background: #2563eb;
+
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: bold;
+        }
+
+        .button {
+            display: inline-block;
+
+            background: #2563eb;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 11px 16px;
+
+            border-radius: 8px;
+
+            margin-top: 10px;
+
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        @media(max-width: 900px) {
+
+            .grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <div class="logo">
+        Campus<span>Connect</span>
+    </div>
+
+
+    <div>
+
+        <a href="{{ url_for('dashboard') }}">
+            🏠 Home
+        </a>
+
+        <a href="{{ url_for('attendance') }}">
+            📊 Attendance
+        </a>
+
+        <a href="{{ url_for('timetable') }}">
+            📅 Timetable
+        </a>
+
+        <a href="{{ url_for('resources') }}">
+            📚 Resources
+        </a>
+
+        <a href="{{ url_for('planner') }}">
+            📝 Planner
+        </a>
+
+        <a href="{{ url_for('tools') }}">
+            🧮 Tools
+        </a>
+
+        <a href="{{ url_for('placements') }}">
+            💼 Placement
+        </a>
+
+        <a href="{{ url_for('profile') }}">
+            👤 Profile
+        </a>
+
+        <a class="logout"
+           href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h1>
+            💼 Placement Preparation Hub
+        </h1>
+
+        <p>
+
+            Prepare for internships and placements
+            with structured resources for coding,
+            aptitude, technical interviews and
+            resume building.
+
+        </p>
+
+    </div>
+
+
+    <!-- CAREER CARDS -->
+
+    <div class="grid">
+
+
+        <!-- DSA -->
+
+        <div class="card">
+
+            <div class="icon">
+                💻
+            </div>
+
+            <span class="tag">
+                Coding
+            </span>
+
+            <h2>
+                DSA Roadmap
+            </h2>
+
+            <p>
+                Build strong problem-solving skills
+                for coding tests.
+            </p>
+
+            <ul class="checklist">
+
+                <li>✅ Arrays</li>
+
+                <li>✅ Strings</li>
+
+                <li>✅ Linked Lists</li>
+
+                <li>✅ Stacks & Queues</li>
+
+                <li>✅ Trees</li>
+
+                <li>✅ Graphs</li>
+
+                <li>✅ Dynamic Programming</li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- APTITUDE -->
+
+        <div class="card">
+
+            <div class="icon">
+                🧠
+            </div>
+
+            <span class="tag">
+                Aptitude
+            </span>
+
+            <h2>
+                Aptitude Preparation
+            </h2>
+
+            <p>
+                Prepare for quantitative,
+                logical and verbal aptitude tests.
+            </p>
+
+            <ul class="checklist">
+
+                <li>📌 Percentages</li>
+
+                <li>📌 Profit & Loss</li>
+
+                <li>📌 Time & Work</li>
+
+                <li>📌 Probability</li>
+
+                <li>📌 Number System</li>
+
+                <li>📌 Logical Reasoning</li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- TECHNICAL -->
+
+        <div class="card">
+
+            <div class="icon">
+                🖥️
+            </div>
+
+            <span class="tag">
+                Technical
+            </span>
+
+            <h2>
+                Technical Interview
+            </h2>
+
+            <p>
+                Prepare important computer science
+                fundamentals.
+            </p>
+
+            <ul class="checklist">
+
+                <li>💡 OOP</li>
+
+                <li>💡 DBMS</li>
+
+                <li>💡 Operating Systems</li>
+
+                <li>💡 Computer Networks</li>
+
+                <li>💡 SQL</li>
+
+                <li>💡 Computer Architecture</li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- RESUME -->
+
+        <div class="card">
+
+            <div class="icon">
+                📄
+            </div>
+
+            <span class="tag">
+                Career
+            </span>
+
+            <h2>
+                Resume Preparation
+            </h2>
+
+            <p>
+                Create a clean and professional
+                resume for internships and placements.
+            </p>
+
+            <ul class="checklist">
+
+                <li>✔ Education</li>
+
+                <li>✔ Technical Skills</li>
+
+                <li>✔ Projects</li>
+
+                <li>✔ Certifications</li>
+
+                <li>✔ Achievements</li>
+
+                <li>✔ GitHub / LinkedIn</li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- PROJECTS -->
+
+        <div class="card">
+
+            <div class="icon">
+                🚀
+            </div>
+
+            <span class="tag">
+                Projects
+            </span>
+
+            <h2>
+                Project Portfolio
+            </h2>
+
+            <p>
+                Build projects that demonstrate
+                your practical programming skills.
+            </p>
+
+            <ul class="checklist">
+
+                <li>🌐 Web Development</li>
+
+                <li>🤖 AI / ML</li>
+
+                <li>📱 Applications</li>
+
+                <li>🗄️ Database Projects</li>
+
+                <li>⚙️ Automation</li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- INTERVIEW -->
+
+        <div class="card">
+
+            <div class="icon">
+                🎤
+            </div>
+
+            <span class="tag">
+                Interview
+            </span>
+
+            <h2>
+                Interview Skills
+            </h2>
+
+            <p>
+                Improve communication and
+                technical interview performance.
+            </p>
+
+            <ul class="checklist">
+
+                <li>🎯 Self Introduction</li>
+
+                <li>🎯 HR Questions</li>
+
+                <li>🎯 Technical Questions</li>
+
+                <li>🎯 Project Explanation</li>
+
+                <li>🎯 Communication</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- ROADMAP -->
+
+    <div class="card roadmap">
+
+        <h2>
+            🗺️ Placement Roadmap
+        </h2>
+
+
+        <div class="step">
+
+            <div class="number">
+                1
+            </div>
+
+            <div>
+
+                <strong>
+                    Build Programming Fundamentals
+                </strong>
+
+                <p>
+                    Learn C/C++, Python or Java
+                    and understand programming fundamentals.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                2
+            </div>
+
+            <div>
+
+                <strong>
+                    Master Data Structures & Algorithms
+                </strong>
+
+                <p>
+                    Practice problems regularly and
+                    improve your problem-solving ability.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                3
+            </div>
+
+            <div>
+
+                <strong>
+                    Build Projects
+                </strong>
+
+                <p>
+                    Create real-world projects and
+                    maintain them on GitHub.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                4
+            </div>
+
+            <div>
+
+                <strong>
+                    Prepare CS Fundamentals
+                </strong>
+
+                <p>
+                    Revise DBMS, OS, CN, OOP and
+                    Computer Architecture.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                5
+            </div>
+
+            <div>
+
+                <strong>
+                    Practice Interviews
+                </strong>
+
+                <p>
+                    Practice technical and HR
+                    interview questions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                6
+            </div>
+
+            <div>
+
+                <strong>
+                    Apply for Internships
+                </strong>
+
+                <p>
+                    Start applying to internships,
+                    hackathons and placement opportunities.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

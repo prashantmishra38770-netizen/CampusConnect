@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Timetable | CampusConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        nav {
+            background: #172554;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background: #2563eb;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr 1fr auto;
+            gap: 10px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .day {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #6b7280;
+        }
+
+        @media(max-width: 850px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th,
+            td {
+                padding: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        Campus<span>Connect</span>
+    </div>
+
+    <div>
+
+        <a href="{{ url_for('dashboard') }}">🏠 Home</a>
+
+        <a href="{{ url_for('attendance') }}">📊 Attendance</a>
+
+        <a href="{{ url_for('timetable') }}">📅 Timetable</a>
+
+        <a href="{{ url_for('resources') }}">📚 Resources</a>
+
+        <a href="{{ url_for('planner') }}">📝 Planner</a>
+
+        <a href="{{ url_for('tools') }}">🧮 Tools</a>
+
+        <a href="{{ url_for('placements') }}">💼 Placement</a>
+
+        <a href="{{ url_for('profile') }}">👤 Profile</a>
+
+        <a class="logout"
+           href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>📅 Class Timetable</h1>
+
+    <p>
+        Manage your daily classes, subjects and rooms.
+    </p>
+
+
+    <!-- ADD CLASS -->
+
+    <div class="card">
+
+        <h2>➕ Add Class</h2>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <select name="day" required>
+
+                    <option value="">
+                        Select Day
+                    </option>
+
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+
+                </select>
+
+
+                <input
+                    type="text"
+                    name="time"
+                    placeholder="Time e.g. 10:00 AM"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    name="subject"
+                    placeholder="Subject"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    name="room"
+                    placeholder="Room / Lab"
+                >
+
+
+                <button type="submit">
+                    Add
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- TIMETABLE -->
+
+    <div class="card">
+
+        <h2>📚 My Timetable</h2>
+
+        {% if rows %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Day</th>
+
+                    <th>Time</th>
+
+                    <th>Subject</th>
+
+                    <th>Room / Lab</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for row in rows %}
+
+                <tr>
+
+                    <td class="day">
+                        {{ row["day"] }}
+                    </td>
+
+                    <td>
+                        {{ row["time"] }}
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ row["subject"] }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ row["room"] or "—" }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+
+            <h3>📅 No classes added yet.</h3>
+
+            <p>
+                Add your first class using the form above.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- TIP -->
+
+    <div class="card">
+
+        <h2>💡 Study Tip</h2>
+
+        <p>
+            Keep your timetable updated and use the Study Planner
+            to schedule revision before each class.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

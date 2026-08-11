@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .navbar {
+            background: #172554;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .navlinks a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .navlinks a:hover {
+            background: #2563eb;
+        }
+
+        .logout {
+            background: #dc2626 !important;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 5px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.07);
+        }
+
+        .stat h2 {
+            margin: 8px 0;
+            color: #2563eb;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.07);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .assignment {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px solid #e5e7eb;
+            gap: 10px;
+        }
+
+        .assignment:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .notice {
+            border-left: 4px solid #2563eb;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quick-links a {
+            text-decoration: none;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .quick-links a:hover {
+            background: #dbeafe;
+        }
+
+        @media(max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="brand">
+        Campus<span>Connect</span>
+    </div>
+
+    <div class="navlinks">
+        <a href="{{ url_for('dashboard') }}">🏠 Home</a>
+        <a href="{{ url_for('attendance') }}">📊 Attendance</a>
+        <a href="{{ url_for('timetable') }}">📅 Timetable</a>
+        <a href="{{ url_for('resources') }}">📚 Resources</a>
+        <a href="{{ url_for('planner') }}">📝 Planner</a>
+        <a href="{{ url_for('tools') }}">🧮 Tools</a>
+        <a href="{{ url_for('placements') }}">💼 Placement</a>
+        <a href="{{ url_for('profile') }}">👤 Profile</a>
+        <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="welcome">
+
+        <h1>
+            Welcome, {{ current_user["name"] }} 👋
+        </h1>
+
+        <p>
+            Your smart student companion — everything you need in one place.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <div>📊 Attendance</div>
+            <h2>{{ attendance_avg }}%</h2>
+            <small>Overall attendance</small>
+        </div>
+
+        <div class="stat">
+            <div>📝 Assignments</div>
+            <h2>{{ assignments|length }}</h2>
+            <small>Total assignments</small>
+        </div>
+
+        <div class="stat">
+            <div>📢 Notices</div>
+            <h2>{{ notices|length }}</h2>
+            <small>College updates</small>
+        </div>
+
+        <div class="stat">
+            <div>🎓 Semester</div>
+            <h2>{{ current_user["semester"] }}</h2>
+            <small>{{ current_user["branch"] }}</small>
+        </div>
+
+    </div>
+
+
+    <div class="grid">
+
+        <!-- LEFT -->
+
+        <div>
+
+            <div class="card">
+
+                <h2>📝 Assignments</h2>
+
+                {% if assignments %}
+
+                    {% for assignment in assignments %}
+
+                    <div class="assignment">
+
+                        <div>
+                            <strong>
+                                {{ assignment["title"] }}
+                            </strong>
+
+                            <br>
+
+                            <small>
+                                {{ assignment["subject"] }}
+                                {% if assignment["due_date"] %}
+                                • Due {{ assignment["due_date"] }}
+                                {% endif %}
+                            </small>
+                        </div>
+
+                        <form method="POST"
+                              action="{{ url_for('toggle_assignment',
+                              item_id=assignment['id']) }}">
+
+                            <button type="submit"
+                                    class="badge
+                                    {% if assignment['status'] == 'Completed' %}
+                                    completed
+                                    {% endif %}"
+                                    style="border:0;cursor:pointer">
+
+                                {{ assignment["status"] }}
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No assignments yet.</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ADD ASSIGNMENT -->
+
+            <div class="card">
+
+                <h2>➕ Add Assignment</h2>
+
+                <form method="POST"
+                      action="{{ url_for('add_assignment') }}">
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Assignment title"
+                        required
+                        style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box">
+
+                    <input
+                        type="text"
+                        name="subject"
+                        placeholder="Subject"
+                        required
+                        style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box">
+
+                    <input
+                        type="date"
+                        name="due_date"
+                        style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box">
+
+                    <button
+                        type="submit"
+                        style="background:#2563eb;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer">
+
+                        Add Assignment
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT -->
+
+        <div>
+
+            <div class="card">
+
+                <h2>⚡ Quick Access</h2>
+
+                <div class="quick-links">
+
+                    <a href="{{ url_for('attendance') }}">
+                        📊<br>Attendance
+                    </a>
+
+                    <a href="{{ url_for('timetable') }}">
+                        📅<br>Timetable
+                    </a>
+
+                    <a href="{{ url_for('resources') }}">
+                        📚<br>Notes
+                    </a>
+
+                    <a href="{{ url_for('planner') }}">
+                        📝<br>Study Planner
+                    </a>
+
+                    <a href="{{ url_for('tools') }}">
+                        🧮<br>Calculators
+                    </a>
+
+                    <a href="{{ url_for('placements') }}">
+                        💼<br>Placements
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>📢 Latest Notices</h2>
+
+                {% for notice in notices %}
+
+                    <div class="notice">
+
+                        <strong>
+                            {{ notice["title"] }}
+                        </strong>
+
+                        <br>
+
+                        <small>
+                            {{ notice["body"] }}
+                        </small>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

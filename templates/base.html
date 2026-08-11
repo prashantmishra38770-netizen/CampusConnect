@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusConnect</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('dashboard') }}">Campus<span>Connect</span></a>
+  {% if session.get('user_id') %}
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('resources') }}">Resources</a>
+    <a href="{{ url_for('tools') }}">Tools</a>
+    <a href="{{ url_for('profile') }}">Profile</a>
+    <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+  {% endif %}
+</header>
+{% with messages = get_flashed_messages() %}
+{% if messages %}<div class="flash">{{ messages[0] }}</div>{% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+</body>
+</html>

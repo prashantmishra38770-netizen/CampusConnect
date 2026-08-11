@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notices | CampusConnect</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        nav {
+            background: #172554;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span { color: #60a5fa; }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        nav a:hover { background: #2563eb; }
+
+        .logout { background: #dc2626; }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        .notice {
+            background: white;
+            padding: 22px;
+            margin-bottom: 15px;
+            border-radius: 14px;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .notice h2 {
+            margin-bottom: 8px;
+        }
+
+        .notice p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        Campus<span>Connect</span>
+    </div>
+
+    <div>
+        <a href="{{ url_for('dashboard') }}">🏠 Home</a>
+        <a href="{{ url_for('attendance') }}">📊 Attendance</a>
+        <a href="{{ url_for('timetable') }}">📅 Timetable</a>
+        <a href="{{ url_for('resources') }}">📚 Resources</a>
+        <a href="{{ url_for('planner') }}">📝 Planner</a>
+        <a href="{{ url_for('tools') }}">🧮 Tools</a>
+        <a href="{{ url_for('placements') }}">💼 Placement</a>
+        <a href="{{ url_for('profile') }}">👤 Profile</a>
+        <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <h1>📢 College Notices</h1>
+
+    <p>Important academic and career updates.</p>
+
+    {% for notice in notices %}
+
+    <div class="notice">
+
+        <span class="tag">
+            {{ notice["tag"] }}
+        </span>
+
+        <h2>
+            {{ notice["title"] }}
+        </h2>
+
+        <p>
+            {{ notice["body"] }}
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

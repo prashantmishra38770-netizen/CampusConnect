@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance | CampusConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        nav {
+            background: #172554;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 4px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background: #2563eb;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .percentage {
+            font-weight: bold;
+        }
+
+        .good {
+            color: #15803d;
+        }
+
+        .warning {
+            color: #d97706;
+        }
+
+        .danger {
+            color: #dc2626;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #6b7280;
+        }
+
+        @media(max-width: 800px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        Campus<span>Connect</span>
+    </div>
+
+    <div>
+        <a href="{{ url_for('dashboard') }}">🏠 Home</a>
+        <a href="{{ url_for('attendance') }}">📊 Attendance</a>
+        <a href="{{ url_for('timetable') }}">📅 Timetable</a>
+        <a href="{{ url_for('resources') }}">📚 Resources</a>
+        <a href="{{ url_for('planner') }}">📝 Planner</a>
+        <a href="{{ url_for('tools') }}">🧮 Tools</a>
+        <a href="{{ url_for('placements') }}">💼 Placement</a>
+        <a href="{{ url_for('profile') }}">👤 Profile</a>
+        <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>📊 Attendance Tracker</h1>
+
+    <p>
+        Track your subject-wise attendance and maintain the required percentage.
+    </p>
+
+
+    <!-- ADD ATTENDANCE -->
+
+    <div class="card">
+
+        <h2>➕ Add Attendance</h2>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <input
+                    type="text"
+                    name="subject"
+                    placeholder="Subject e.g. Data Structures"
+                    required
+                >
+
+                <input
+                    type="number"
+                    name="attended"
+                    placeholder="Attended"
+                    min="0"
+                    required
+                >
+
+                <input
+                    type="number"
+                    name="total"
+                    placeholder="Total Classes"
+                    min="1"
+                    required
+                >
+
+                <button type="submit">
+                    Add
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- ATTENDANCE TABLE -->
+
+    <div class="card">
+
+        <h2>📋 Subject Attendance</h2>
+
+        {% if rows %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Subject</th>
+                    <th>Attended</th>
+                    <th>Total</th>
+                    <th>Percentage</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in rows %}
+
+                {% set percentage =
+                    (row["attended"] / row["total"] * 100)
+                    if row["total"] else 0
+                %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ row["subject"] }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ row["attended"] }}
+                    </td>
+
+                    <td>
+                        {{ row["total"] }}
+                    </td>
+
+                    <td class="percentage
+                        {% if percentage >= 75 %}
+                            good
+                        {% elif percentage >= 65 %}
+                            warning
+                        {% else %}
+                            danger
+                        {% endif %}
+                    ">
+
+                        {{ "%.1f"|format(percentage) }}%
+
+                    </td>
+
+                    <td>
+
+                        {% if percentage >= 75 %}
+                            ✅ Safe
+                        {% elif percentage >= 65 %}
+                            ⚠️ Shortage
+                        {% else %}
+                            ❌ Low
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+
+            <h3>No attendance records yet.</h3>
+
+            <p>
+                Add your first subject using the form above.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- RULE -->
+
+    <div class="card">
+
+        <h2>💡 Attendance Rule</h2>
+
+        <p>
+            Generally, maintaining <strong>75%+</strong> attendance is considered
+            safe. Always follow your college's official attendance requirements.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
